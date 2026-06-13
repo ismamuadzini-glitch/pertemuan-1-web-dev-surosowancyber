@@ -1,0 +1,276 @@
+/* ==========================================================================
+   CSS VARIABLES & GLOBAL STYLES
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --bg-dark: #0f172a;
+    /* Deep Slate Blue */
+    --bg-card: rgba(30, 41, 59, 0.7);
+    /* Translucent Slate Blue for glassmorphism */
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    /* Clean White */
+    --text-secondary: #94a3b8;
+    /* Cool Gray */
+    --accent-color: #6366f1;
+    /* Vibrant Indigo */
+    --accent-hover: #4f46e5;
+
+    /* Highlight Button Gradient */
+    --glow-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+
+    /* Transitions & Shadows */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    --btn-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset Default Browser Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    /* Latar belakang gradient yang halus & modern */
+    background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+/* Container utama untuk membatasi lebar bio link */
+.container {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* ==========================================================================
+   HEADER SECTION: PROFILE CARD
+   ========================================================================== */
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    box-shadow: var(--card-shadow);
+}
+
+/* Avatar styling & animation */
+.avatar-wrapper {
+    position: relative;
+    width: 105px;
+    height: 105px;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #1e293b;
+    transition: var(--transition-smooth);
+}
+
+/* Efek interaktif pada Avatar */
+.profile-card:hover .profile-avatar {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.profile-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.025em;
+}
+
+.profile-title {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.profile-bio {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* ==========================================================================
+   MAIN SECTION: NAVIGATION LINKS
+   ========================================================================== */
+.links-section {
+    width: 100%;
+}
+
+.links-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Tombol Link Utama */
+.link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    padding: 1.1rem 1.5rem;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    box-shadow: var(--btn-shadow);
+    transition: var(--transition-smooth);
+}
+
+.link-icon {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    color: var(--text-secondary);
+    transition: var(--transition-smooth);
+}
+
+.link-title {
+    flex-grow: 1;
+    text-align: center;
+    margin-left: -1.25rem;
+    /* Menyeimbangkan posisi teks ke tengah karena adanya ikon kiri */
+}
+
+.arrow-icon {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    opacity: 0.5;
+    transition: var(--transition-smooth);
+}
+
+/* Hover & Focus state untuk Link biasa */
+.link-item:hover,
+.link-item:focus {
+    transform: translateY(-4px);
+    background: rgba(47, 61, 85, 0.85);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.link-item:hover .link-icon {
+    color: var(--accent-color);
+    transform: scale(1.15);
+}
+
+.link-item:hover .arrow-icon {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+
+/* Link Spesial dengan Gradient (Highlight) */
+.link-item.highlight {
+    background: var(--glow-gradient);
+    border: none;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.link-item.highlight .link-icon,
+.link-item.highlight .arrow-icon {
+    color: var(--text-primary);
+    opacity: 1;
+}
+
+/* Hover state untuk Link Highlight */
+.link-item.highlight:hover,
+.link-item.highlight:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(99, 102, 241, 0.5);
+    filter: brightness(1.1);
+}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+.footer {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.footer p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.heart-icon {
+    color: #ef4444;
+    /* Red color for heart */
+    animation: heartBeat 1.5s infinite;
+}
+
+/* Heartbeat animation */
+@keyframes heartBeat {
+    0% {
+        transform: scale(1);
+    }
+
+    14% {
+        transform: scale(1.12);
+    }
+
+    28% {
+        transform: scale(1);
+    }
+
+    42% {
+        transform: scale(1.12);
+    }
+
+    70% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive adjust untuk layar super kecil */
+@media (max-width: 360px) {
+    .profile-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .link-item {
+        padding: 0.9rem 1.2rem;
+    }
+}
